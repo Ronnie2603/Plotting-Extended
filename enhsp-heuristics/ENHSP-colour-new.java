@@ -637,6 +637,14 @@ public class ENHSP {
         private final int[] activeColors;
         private int numActiveColors;
 
+        private final boolean collectStats = Boolean.getBoolean("plotting.colourStats");
+        private long evaluations;
+        private long goalEvaluations;
+        private long fallbackActivations;
+        private long infiniteEvaluations;
+        private long colourSum;
+        private long fallbackSum;
+
         ColourOptHeuristic() {
             this.transitions = problem.getTransitions();
             this.transitionArray = transitions.toArray();
@@ -793,9 +801,13 @@ public class ENHSP {
 
         @Override
         public float computeEstimate(State state) {
+            if (collectStats) evaluations++;
             double currentTotalBlock = currentTotalBlock(state);
             double blocksToRemove = Math.max(0d, currentTotalBlock - goalTotalBlock);
-            if (blocksToRemove <= Utils.tolerance) return 0f;
+            if (blocksToRemove <= Utils.tolerance) {
+                if (collectStats) goalEvaluations++;
+                return 0f;
+            }
 
             double blocksRemovedSoFar = Math.max(0d, initialTotalBlock - currentTotalBlock);
 
@@ -883,12 +895,39 @@ public class ENHSP {
             // inaccessible remainder.  Because L shots can combine a row and
             // the last column, the complete colour heuristic is intended for
             // satisficing guidance, not claimed as admissible.
+            if (collectStats) colourSum += (long) base;
             if (remaining > Utils.tolerance) {
-                if (maxLine <= 0) return Float.POSITIVE_INFINITY;
-                base += (float) Math.ceil(remaining / maxLine);
+                if (maxLine <= 0) {
+                    if (collectStats) infiniteEvaluations++;
+                    return Float.POSITIVE_INFINITY;
+                }
+                float fallback = (float) Math.ceil(remaining / maxLine);
+                if (collectStats) {
+                    fallbackActivations++;
+                    fallbackSum += (long) fallback;
+                }
+                base += fallback;
             }
 
             return base - 0.001f * (float) blocksRemovedSoFar;
+        }
+
+        private void printAndResetStats() {
+            if (!collectStats) return;
+            System.out.println("Colour Heuristic Stats:"
+                    + " evaluations=" + evaluations
+                    + " non_goal_evaluations=" + (evaluations - goalEvaluations)
+                    + " goal_evaluations=" + goalEvaluations
+                    + " fallback_activations=" + fallbackActivations
+                    + " infinite_evaluations=" + infiniteEvaluations
+                    + " colour_sum=" + colourSum
+                    + " fallback_sum=" + fallbackSum);
+            evaluations = 0;
+            goalEvaluations = 0;
+            fallbackActivations = 0;
+            infiniteEvaluations = 0;
+            colourSum = 0;
+            fallbackSum = 0;
         }
 
         private void addRun(int colour, int count) {
@@ -1068,6 +1107,7 @@ public class ENHSP {
         overallPlanningTime = (System.currentTimeMillis() - overallStart);
         endGValue = plan.gValueAtTheEnd();
         printInfo(plan,pddlPlus,savePlan,plan == null ? null : plan.lastState());
+        if (h instanceof ColourOptHeuristic colour) colour.printAndResetStats();
         if (savingSearchSpaceJson) {
             planner.getSearchSpaceHandle().printJson(getProblem().getPddlFileReference() + ".sp_log");
         }

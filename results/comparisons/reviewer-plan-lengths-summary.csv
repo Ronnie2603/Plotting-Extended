@@ -1,0 +1,9 @@
+configurazione,istanze_con_piano,media_colpi_propri_piani,istanze_comuni_alle_otto,media_colpi_istanze_comuni,mediana_colpi_istanze_comuni,gbfs_colour_piu_lunghi_della_riga,gbfs_colour_uguali_alla_riga,gbfs_colour_piu_corti_della_riga,astar_colour_piu_lunghi_della_riga,astar_colour_uguali_alla_riga,astar_colour_piu_corti_della_riga
+ENHSP A* blind,245,7.23,187,5.61,5,91,96,0,28,159,0
+ENHSP A* h_colour,249,7.85,187,5.78,5,82,104,1,0,187,0
+ENHSP GBFS h_add,246,8.49,187,6.44,6,36,118,33,2,102,83
+ENHSP GBFS h_colour,249,8.97,187,6.41,6,0,187,0,1,104,82
+FD(m) A* blind,210,5.34,187,5.01,5,126,58,3,93,88,6
+SymK bidirezionale,192,5.07,187,5.01,5,126,58,3,93,88,6
+Kissat sa-deadend-v5,238,7.01,187,5.52,5,102,77,8,47,126,14
+Chuffed sa-nosymm,237,7.00,187,5.52,5,102,77,8,47,126,14

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results/comparisons"
 SAMPLE_MANIFEST = ROOT / "benchmarks/manifests/sample-instances.txt"
 TIMEOUT = 900.0
-ENCODING_LABELS = {"direct-base": "Direct base", "direct-new": "Direct new", "granular": "Granular"}
+ENCODING_LABELS = {"direct-base": "Base", "direct-new": "New", "granular": "Granular"}
 # Planner comparison table: exclude Chuffed sa-deadend-v5 (commented-out row).
 PLANNER_COMPARISON_LABELS = {
     "direct-new-wastar-blind": r"ENHSP $A^*$ — blind",
@@ -567,8 +567,8 @@ def grounding_plots(
     positive = all(instance_means[key][p] > 0 for key in encodings for p in common)
 
     def draw_size_distribution(ax):
-        legend_names = {"direct-base": r"Direct $\mathit{Base}$",
-                        "direct-new": r"Direct $\mathit{New}$", "granular": "Granular"}
+        legend_names = {"direct-base": r"$\mathit{Base}$",
+                        "direct-new": r"$\mathit{New}$", "granular": r"$\mathit{Granular}$"}
         # Each encoding contributes all measured instances, including grid sizes
         # for which another encoding has no grounding measurements.
         distribution_sizes = sorted({group_key(p)[0] * group_key(p)[1]

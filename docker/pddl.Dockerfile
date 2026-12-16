@@ -67,7 +67,8 @@ RUN printf '%s\n' \
 
 RUN git clone --depth 1 --branch "$ENHSP_REF" https://github.com/hstairs/enhsp.git enhsp
 
-COPY enhsp-heuristics/ENHSP.java /opt/planners/enhsp/src/planners/ENHSP.java
+ARG ENHSP_SOURCE=ENHSP.java
+COPY enhsp-heuristics/${ENHSP_SOURCE} /opt/planners/enhsp/src/planners/ENHSP.java
 
 RUN cd enhsp \
     && chmod +x compile \
