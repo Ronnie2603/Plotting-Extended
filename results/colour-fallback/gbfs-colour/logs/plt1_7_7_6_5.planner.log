@@ -1,0 +1,101 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Domain parsed
+Problem parsed
+Grounding..
+Grounding Time: 4530
+UFX:false
+|F|:0
+|X|:51
+|A|:714
+|P|:0
+|E|:0
+[ColourOptHeuristic-HybridFast] Activated
+[ColourOptHeuristic-HybridFast] goalTotalBlock=5.0  initialTotalBlock=49.0  cells=49  rows=7  cols=7  maxLine=7  unblockedRows=7  unblockedCols=7  numericColourFluents=49
+h(I):14.0
+ g(n)= 1.0 h(n)=12.999
+ g(n)= 2.0 h(n)=11.998
+ g(n)= 3.0 h(n)=10.997
+ g(n)= 4.0 h(n)=10.996
+ g(n)= 4.0 h(n)=9.995
+ g(n)= 5.0 h(n)=9.994
+ g(n)= 6.0 h(n)=9.993
+ g(n)= 7.0 h(n)=9.992
+ g(n)= 8.0 h(n)=9.991
+ g(n)= 9.0 h(n)=9.99
+ g(n)= 11.0 h(n)=9.986
+ g(n)= 10.0 h(n)=8.988
+ g(n)= 11.0 h(n)=8.987
+ g(n)= 11.0 h(n)=8.986
+ g(n)= 12.0 h(n)=8.985
+ g(n)= 21.0 h(n)=8.97
+ g(n)= 23.0 h(n)=8.968
+ g(n)= 27.0 h(n)=8.967
+ g(n)= 30.0 h(n)=8.965
+ g(n)= 27.0 h(n)=7.969
+ g(n)= 28.0 h(n)=7.968
+ g(n)= 28.0 h(n)=7.967
+ g(n)= 32.0 h(n)=7.964
+ g(n)= 27.0 h(n)=6.968
+ g(n)= 29.0 h(n)=5.968
+ g(n)= 30.0 h(n)=5.967
+ g(n)= 33.0 h(n)=5.963
+ g(n)= 34.0 h(n)=3.965
+ g(n)= 34.0 h(n)=3.962
+ g(n)= 35.0 h(n)=3.961
+ g(n)= 36.0 h(n)=2.96
+ g(n)= 37.0 h(n)=1.959
+ g(n)= 40.0 h(n)=0.958
+ g(n)= 39.0 h(n)=0.957
+Problem Solved
+
+Found Plan:
+0.0: (shoot-column r2c4 c1)
+1.0: (shoot-row r2c1 c3)
+2.0: (shoot-row r1c6 c1)
+3.0: (shoot-row r3c1 c2)
+4.0: (shoot-column r2c3 c1)
+5.0: (shoot-row r6c1 c6)
+6.0: (shoot-row r3c2 c2)
+7.0: (shoot-row r1c7 c1)
+8.0: (shoot-row r4c1 c1)
+9.0: (shoot-column r3c3 c2)
+10.0: (shoot-column r3c4 c1)
+11.0: (shoot-row-and-column r1c7 r2c7 c5)
+12.0: (shoot-column r5c1 c6)
+13.0: (shoot-row r7c1 c3)
+14.0: (shoot-column r2c6 c4)
+15.0: (shoot-column r2c5 c2)
+16.0: (shoot-row-and-column r1c7 r3c7 c5)
+17.0: (shoot-column r4c6 c4)
+18.0: (shoot-row r6c2 c6)
+19.0: (shoot-row r3c7 c2)
+20.0: (shoot-column r4c3 c2)
+21.0: (shoot-column r4c5 c6)
+22.0: (shoot-column r5c6 c4)
+23.0: (shoot-row r7c1 c6)
+24.0: (shoot-column r4c2 c3)
+25.0: (shoot-row r4c6 c1)
+26.0: (shoot-column r5c4 c5)
+27.0: (shoot-column r6c6 c4)
+28.0: (shoot-row r7c3 c6)
+29.0: (shoot-column r7c6 c4)
+30.0: (shoot-row r7c2 c4)
+31.0: (shoot-column r5c5 c6)
+32.0: (shoot-column r7c2 c3)
+33.0: (shoot-row-and-column r5c7 r6c7 c3)
+34.0: (shoot-column r6c4 c5)
+35.0: (shoot-column r6c5 c6)
+36.0: (shoot-column r7c4 c5)
+
+Plan-Length:37
+Metric (Search):37.0
+Planning Time (msec): 2799
+Heuristic Time (msec): 15
+Search Time (msec): 2798
+Expanded Nodes:26023
+States Evaluated:26047
+Number of Dead-Ends detected:0
+Number of Duplicates detected:7100
+Colour Heuristic Stats: evaluations=26047 non_goal_evaluations=26046 goal_evaluations=1 fallback_activations=18585 infinite_evaluations=0 colour_sum=214737 fallback_sum=26571
+
+Tempo esecuzione ENHSP: 8.718 sec

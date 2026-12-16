@@ -1,0 +1,69 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Domain parsed
+Problem parsed
+Grounding..
+Grounding Time: 672
+UFX:false
+|F|:0
+|X|:32
+|A|:210
+|P|:0
+|E|:0
+[ColourOptHeuristic-HybridFast] Activated
+[ColourOptHeuristic-HybridFast] goalTotalBlock=3.0  initialTotalBlock=30.0  cells=30  rows=5  cols=6  maxLine=6  unblockedRows=5  unblockedCols=6  numericColourFluents=30
+h(I):11.0
+ g(n)= 1.0 h(n)=8.999
+ g(n)= 2.0 h(n)=7.998
+ g(n)= 3.0 h(n)=7.996
+ g(n)= 4.0 h(n)=7.995
+ g(n)= 5.0 h(n)=7.994
+ g(n)= 6.0 h(n)=6.993
+ g(n)= 7.0 h(n)=6.992
+ g(n)= 8.0 h(n)=6.99
+ g(n)= 8.0 h(n)=5.991
+ g(n)= 12.0 h(n)=5.985
+ g(n)= 13.0 h(n)=4.983
+ g(n)= 14.0 h(n)=4.982
+ g(n)= 15.0 h(n)=3.981
+ g(n)= 15.0 h(n)=3.979
+ g(n)= 16.0 h(n)=2.978
+ g(n)= 16.0 h(n)=2.977
+ g(n)= 17.0 h(n)=1.976
+ g(n)= 18.0 h(n)=1.975
+ g(n)= 19.0 h(n)=0.974
+Problem Solved
+
+Found Plan:
+0.0: (shoot-column r1c4 c2)
+1.0: (shoot-row r2c1 c3)
+2.0: (shoot-column r2c5 c1)
+3.0: (shoot-row r5c1 c2)
+4.0: (shoot-row r2c2 c3)
+5.0: (shoot-row r1c6 c1)
+6.0: (shoot-column r2c2 c1)
+7.0: (shoot-column r2c4 c2)
+8.0: (shoot-row r2c6 c3)
+9.0: (shoot-column r3c3 c3)
+10.0: (shoot-column r3c6 c2)
+11.0: (shoot-column r4c3 c3)
+12.0: (shoot-column r5c1 c1)
+13.0: (shoot-column r4c2 c1)
+14.0: (shoot-row r3c4 c2)
+15.0: (shoot-row r5c2 c1)
+16.0: (shoot-column r4c4 c3)
+17.0: (shoot-row r4c6 c2)
+18.0: (shoot-column r4c5 c2)
+19.0: (shoot-row-and-column r1c6 r5c6 c3)
+
+Plan-Length:20
+Metric (Search):20.0
+Planning Time (msec): 16
+Heuristic Time (msec): 2
+Search Time (msec): 16
+Expanded Nodes:116
+States Evaluated:153
+Number of Dead-Ends detected:0
+Number of Duplicates detected:47
+Colour Heuristic Stats: evaluations=153 non_goal_evaluations=151 goal_evaluations=2 fallback_activations=89 infinite_evaluations=0 colour_sum=796 fallback_sum=134
+
+Tempo esecuzione ENHSP: 1.055 sec
